@@ -6,8 +6,6 @@ import CurrencySwitcher from "./CurrencySwitcher";
 import BillingToggle from "./BillingToggle";
 
 export default function Pricing() {
-  // Created once, lives for the lifetime of this section, never touches
-  // React state. This is the single source of truth for currency + cycle.
   const storeRef = useRef(
     createPriceStore({ currencyCode: "USD", cycleId: "monthly" })
   );

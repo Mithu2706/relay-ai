@@ -1,6 +1,3 @@
-// icons from the provided SVG pack, inlined as JSX so they can use
-// currentColor and we don't need any external requests
-
 const paths = {
   "chevron-down": (
     <path d="m19.5 8.25l-7.5 7.5l-7.5-7.5" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" />

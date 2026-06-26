@@ -1,6 +1,3 @@
-// pricing matrix - nothing here is hardcoded, prices get computed at runtime
-// from tier x currency x billing cycle
-
 export const TIERS = [
   {
     id: "starter",
@@ -48,26 +45,23 @@ export const TIERS = [
   },
 ];
 
-// rate = USD conversion, tariff = extra regional multiplier on top of that
 export const CURRENCIES = {
   USD: { symbol: "$", code: "USD", rate: 1, tariff: 1 },
   INR: { symbol: "₹", code: "INR", rate: 83.2, tariff: 1.04 },
   EUR: { symbol: "€", code: "EUR", rate: 0.92, tariff: 1.02 },
 };
 
-// annual = 12 months at 20% off
 export const BILLING_CYCLES = {
   monthly: { id: "monthly", label: "Monthly", periodMultiplier: 1, discount: 1, suffix: "/mo" },
   annual: {
     id: "annual",
     label: "Annual",
     periodMultiplier: 12,
-    discount: 0.8, // flat 20% annual discount multiplier
+    discount: 0.8,
     suffix: "/mo",
   },
 };
 
-// computes the final price for a tier given currency + billing cycle
 export function computePrice(tierId, currencyCode, cycleId) {
   const tier = TIERS.find((t) => t.id === tierId);
   const currency = CURRENCIES[currencyCode];
@@ -77,7 +71,6 @@ export function computePrice(tierId, currencyCode, cycleId) {
   const localBase = tier.basePriceUSD * currency.rate * currency.tariff;
   const discounted = localBase * cycle.discount;
 
-  // we always show the per-month equivalent even on annual billing
   const perMonth = discounted;
   const billedTotal = discounted * cycle.periodMultiplier;
 

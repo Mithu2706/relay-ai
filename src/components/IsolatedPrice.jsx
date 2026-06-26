@@ -1,16 +1,12 @@
 import { useRef, useLayoutEffect } from "react";
 import { computePrice, formatMoney } from "../data/pricingMatrix";
 
-// renders the price once, then updates via refs on store changes.
-// doing it this way (not useState) so toggling currency/billing doesn't
-// re-render the whole pricing tree - needed for the state isolation requirement
 export default function IsolatedPrice({ tierId, store }) {
   const perMonthRef = useRef(null);
   const suffixRef = useRef(null);
   const billedRef = useRef(null);
 
   useLayoutEffect(() => {
-    // Initial paint
     applyPrice(store.getState());
     const unsubscribe = store.subscribe(applyPrice);
     return unsubscribe;
@@ -24,7 +20,6 @@ export default function IsolatedPrice({ tierId, store }) {
 
     const el = perMonthRef.current;
     if (el) {
-      // fade out -> swap text -> fade in
       el.style.transition = "opacity 120ms ease-out";
       el.style.opacity = "0";
       setTimeout(() => {

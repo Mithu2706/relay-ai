@@ -2,7 +2,7 @@ import Icon from "../icons/Icon";
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-noir pt-40 pb-24 sm:pt-48 sm:pb-32">
+    <section className="relative overflow-hidden bg-noir pt-40 pb-12 sm:pt-48 sm:pb-16">
       <div
         aria-hidden="true"
         className="absolute left-1/2 top-0 h-[480px] w-[480px] -translate-x-1/2 rounded-full bg-nocturnal opacity-60 blur-3xl"
@@ -27,7 +27,7 @@ export default function Hero() {
         </h1>
 
         <p
-          className="mx-auto mt-6 max-w-xl text-base text-powder/60 sm:text-lg opacity-0 animate-fade-up"
+          className="mx-auto mt-6 max-w-2xl text-base text-powder/60 sm:text-lg opacity-0 animate-fade-up"
           style={{ animationDelay: "130ms" }}
         >
           Deploy autonomous AI agents that connect your tools, reason over your

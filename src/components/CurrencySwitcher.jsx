@@ -36,8 +36,6 @@ export default function CurrencySwitcher({ store }) {
   }
 
   function handleClick(code) {
-    // direct store update, skips setState so nothing in the component
-    // tree re-renders, only the subscriber callbacks fire
     store.setState({ currencyCode: code });
   }
 

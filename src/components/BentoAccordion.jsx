@@ -8,16 +8,11 @@ const MOBILE_QUERY = "(max-width: 767px)";
 export default function BentoAccordion() {
   const isMobile = useBreakpoint(MOBILE_QUERY);
 
-  // same activeIndex drives both desktop bento and mobile accordion -
-  // that's basically the whole trick for the context-lock requirement,
-  // nothing needs to get "transferred" since they already share state
   const [activeIndex, setActiveIndex] = useState(0);
 
   const panelRefs = useRef([]);
   const hasMounted = useRef(false);
 
-  // animate the accordion panel open when we resize into mobile mid-interaction
-  // (skip animating on first mount, just show it open)
   const prevIsMobile = useRef(isMobile);
   useEffect(() => {
     if (!hasMounted.current) {
@@ -42,7 +37,7 @@ export default function BentoAccordion() {
   return (
     <section
       id="features"
-      className="relative bg-noir py-24 sm:py-32"
+      className="relative bg-noir pt-16 pb-24 sm:pt-20 sm:pb-32"
       aria-labelledby="features-heading"
     >
       <div className="mx-auto max-w-6xl px-6">
@@ -81,7 +76,6 @@ export default function BentoAccordion() {
 function BentoGrid({ features, activeIndex, onSelect }) {
   return (
     <div className="mt-14 grid grid-cols-2 gap-4 lg:grid-cols-4">
-      {/* below 768px this whole component swaps to AccordionList instead */}
       {features.map((f, i) => {
         const isActive = i === activeIndex;
         return (
@@ -118,7 +112,6 @@ function BentoGrid({ features, activeIndex, onSelect }) {
 function AccordionList({ features, activeIndex, onSelect, panelRefs }) {
   const prevActiveIndex = useRef(activeIndex);
 
-  // animate open/close on click too, not just on resize transfer
   useEffect(() => {
     const prev = prevActiveIndex.current;
     if (prev !== activeIndex) {

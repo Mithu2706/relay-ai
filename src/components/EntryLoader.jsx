@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
 
-// quick loading screen, has to stay under 500ms per the brief.
-// content underneath is already mounted so this doesn't block TTI
 export default function EntryLoader() {
   const [visible, setVisible] = useState(true);
 
