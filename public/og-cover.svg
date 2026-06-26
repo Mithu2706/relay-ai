@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#114C5A" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#172B36" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#172B36"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="80" y="80" width="56" height="56" rx="12" fill="#FFC801"/>
+  <path d="M105.5 95.5L92 102.7v22.6l9.4 5.3v-15.2l8.1-4.7v15.4l9.4-5.4v-22.6z" fill="#172B36" transform="translate(0,0) scale(1.1) translate(-6,-4)"/>
+  <text x="80" y="200" font-family="JetBrains Mono, monospace" font-size="32" font-weight="700" fill="#F1F6F4">relay<tspan fill="#FFC801">.ai</tspan></text>
+  <text x="80" y="290" font-family="Inter, sans-serif" font-size="56" font-weight="800" fill="#F1F6F4">Automate the work,</text>
+  <text x="80" y="350" font-family="Inter, sans-serif" font-size="56" font-weight="800" fill="#FFC801">not just the tasks.</text>
+  <text x="80" y="410" font-family="Inter, sans-serif" font-size="22" fill="#D9E8E2" opacity="0.7">Deploy autonomous AI agents that connect your tools and execute multi-step workflows.</text>
+</svg>
